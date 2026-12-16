@@ -1,4 +1,3 @@
-
 package com.poolclub.repository;
 
 import java.sql.*;
@@ -15,9 +14,7 @@ public class PlayerRepository {
     public void ensureDefault() {
         try (Connection c = Database.open()) {
 
-            try (PreparedStatement p = c.prepareStatement(
-                    "INSERT OR IGNORE INTO player(id, name, coins, experience) " +
-                            "VALUES(1, ?, 0, 0)")) {
+            try (PreparedStatement p = c.prepareStatement("INSERT OR IGNORE INTO player(id, name, coins, experience) " + "VALUES(1, ?, 0, 0)")) {
 
                 p.setString(1, "Игрок");
                 p.executeUpdate();
@@ -25,25 +22,17 @@ public class PlayerRepository {
 
             // Таблица для сохранения выбранного кия
             try (Statement s = c.createStatement()) {
-                s.executeUpdate(
-                        "CREATE TABLE IF NOT EXISTS selected_cue (" +
-                                "player_id INTEGER PRIMARY KEY, " +
-                                "cue_id INTEGER NOT NULL)"
-                );
+                s.executeUpdate("CREATE TABLE IF NOT EXISTS selected_cue (" + "player_id INTEGER PRIMARY KEY, " + "cue_id INTEGER NOT NULL)");
             }
 
             // Классический кий доступен бесплатно
-            try (PreparedStatement p = c.prepareStatement(
-                    "INSERT OR IGNORE INTO owned_cue(player_id, cue_id) " +
-                            "VALUES(1, 1)")) {
+            try (PreparedStatement p = c.prepareStatement("INSERT OR IGNORE INTO owned_cue(player_id, cue_id) " + "VALUES(1, 1)")) {
 
                 p.executeUpdate();
             }
 
             // Если кий ещё не выбран — выбираем классический
-            try (PreparedStatement p = c.prepareStatement(
-                    "INSERT OR IGNORE INTO selected_cue(player_id, cue_id) " +
-                            "VALUES(1, 1)")) {
+            try (PreparedStatement p = c.prepareStatement("INSERT OR IGNORE INTO selected_cue(player_id, cue_id) " + "VALUES(1, 1)")) {
 
                 p.executeUpdate();
             }
@@ -55,9 +44,7 @@ public class PlayerRepository {
 
     // Получение количества монет
     public int coins() {
-        try (Connection c = Database.open();
-             PreparedStatement p = c.prepareStatement(
-                     "SELECT coins FROM player WHERE id = ?")) {
+        try (Connection c = Database.open(); PreparedStatement p = c.prepareStatement("SELECT coins FROM player WHERE id = ?")) {
 
             p.setInt(1, PLAYER_ID);
 
@@ -78,14 +65,10 @@ public class PlayerRepository {
     // Добавление монет
     public void addCoins(int amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException(
-                    "Количество монет должно быть больше нуля"
-            );
+            throw new IllegalArgumentException("Количество монет должно быть больше нуля");
         }
 
-        try (Connection c = Database.open();
-             PreparedStatement p = c.prepareStatement(
-                     "UPDATE player SET coins = coins + ? WHERE id = ?")) {
+        try (Connection c = Database.open(); PreparedStatement p = c.prepareStatement("UPDATE player SET coins = coins + ? WHERE id = ?")) {
 
             p.setInt(1, amount);
             p.setInt(2, PLAYER_ID);
@@ -116,23 +99,19 @@ public class PlayerRepository {
                 }
 
                 // Проверяем баланс
-                try (PreparedStatement p = c.prepareStatement(
-                        "SELECT coins FROM player WHERE id = ?")) {
+                try (PreparedStatement p = c.prepareStatement("SELECT coins FROM player WHERE id = ?")) {
 
                     p.setInt(1, PLAYER_ID);
 
                     try (ResultSet r = p.executeQuery()) {
                         if (!r.next() || r.getInt("coins") < price) {
-                            throw new IllegalStateException(
-                                    "Недостаточно монет"
-                            );
+                            throw new IllegalStateException("Недостаточно монет");
                         }
                     }
                 }
 
                 // Списываем монеты
-                try (PreparedStatement p = c.prepareStatement(
-                        "UPDATE player SET coins = coins - ? WHERE id = ?")) {
+                try (PreparedStatement p = c.prepareStatement("UPDATE player SET coins = coins - ? WHERE id = ?")) {
 
                     p.setInt(1, price);
                     p.setInt(2, PLAYER_ID);
@@ -140,9 +119,7 @@ public class PlayerRepository {
                 }
 
                 // Сохраняем покупку
-                try (PreparedStatement p = c.prepareStatement(
-                        "INSERT OR IGNORE INTO owned_cue(player_id, cue_id) " +
-                                "VALUES(?, ?)")) {
+                try (PreparedStatement p = c.prepareStatement("INSERT OR IGNORE INTO owned_cue(player_id, cue_id) " + "VALUES(?, ?)")) {
 
                     p.setInt(1, PLAYER_ID);
                     p.setInt(2, cueId);
@@ -165,11 +142,9 @@ public class PlayerRepository {
     }
 
     // Проверка: куплен ли кий
-    private boolean isCueOwned(Connection c, int cueId)
-            throws SQLException {
+    private boolean isCueOwned(Connection c, int cueId) throws SQLException {
 
-        try (PreparedStatement p = c.prepareStatement(
-                "SELECT 1 FROM owned_cue WHERE player_id = ? AND cue_id = ?")) {
+        try (PreparedStatement p = c.prepareStatement("SELECT 1 FROM owned_cue WHERE player_id = ? AND cue_id = ?")) {
 
             p.setInt(1, PLAYER_ID);
             p.setInt(2, cueId);
@@ -181,12 +156,9 @@ public class PlayerRepository {
     }
 
     // Выбор кия внутри транзакции
-    private void selectCue(Connection c, int cueId)
-            throws SQLException {
+    private void selectCue(Connection c, int cueId) throws SQLException {
 
-        try (PreparedStatement p = c.prepareStatement(
-                "INSERT OR REPLACE INTO selected_cue(player_id, cue_id) " +
-                        "VALUES(?, ?)")) {
+        try (PreparedStatement p = c.prepareStatement("INSERT OR REPLACE INTO selected_cue(player_id, cue_id) " + "VALUES(?, ?)")) {
 
             p.setInt(1, PLAYER_ID);
             p.setInt(2, cueId);
@@ -211,9 +183,7 @@ public class PlayerRepository {
 
     // Получить ID выбранного кия
     public int selectedCue() {
-        try (Connection c = Database.open();
-             PreparedStatement p = c.prepareStatement(
-                     "SELECT cue_id FROM selected_cue WHERE player_id = ?")) {
+        try (Connection c = Database.open(); PreparedStatement p = c.prepareStatement("SELECT cue_id FROM selected_cue WHERE player_id = ?")) {
 
             p.setInt(1, PLAYER_ID);
 
@@ -230,10 +200,7 @@ public class PlayerRepository {
     public List<Integer> ownedCues() {
         List<Integer> cues = new ArrayList<>();
 
-        try (Connection c = Database.open();
-             PreparedStatement p = c.prepareStatement(
-                     "SELECT cue_id FROM owned_cue WHERE player_id = ? " +
-                             "ORDER BY cue_id")) {
+        try (Connection c = Database.open(); PreparedStatement p = c.prepareStatement("SELECT cue_id FROM owned_cue WHERE player_id = ? " + "ORDER BY cue_id")) {
 
             p.setInt(1, PLAYER_ID);
 
@@ -261,10 +228,7 @@ public class PlayerRepository {
 
     // Награда за игру
     public void reward(int coins, int xp) {
-        try (Connection c = Database.open();
-             PreparedStatement p = c.prepareStatement(
-                     "UPDATE player SET coins = coins + ?, " +
-                             "experience = experience + ? WHERE id = ?")) {
+        try (Connection c = Database.open(); PreparedStatement p = c.prepareStatement("UPDATE player SET coins = coins + ?, " + "experience = experience + ? WHERE id = ?")) {
 
             p.setInt(1, coins);
             p.setInt(2, xp);
@@ -278,10 +242,7 @@ public class PlayerRepository {
 
     // Сохранение результата игры
     public void saveGame(String mode, boolean won, int shots) {
-        try (Connection c = Database.open();
-             PreparedStatement p = c.prepareStatement(
-                     "INSERT INTO game_result(player_id, mode, won, shots) " +
-                             "VALUES(1, ?, ?, ?)")) {
+        try (Connection c = Database.open(); PreparedStatement p = c.prepareStatement("INSERT INTO game_result(player_id, mode, won, shots) " + "VALUES(1, ?, ?, ?)")) {
 
             p.setString(1, mode);
             p.setInt(2, won ? 1 : 0);

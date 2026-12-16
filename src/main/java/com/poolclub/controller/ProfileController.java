@@ -1,10 +1,8 @@
-
 package com.poolclub.controller;
 
 import com.poolclub.repository.Database;
 import com.poolclub.repository.PlayerRepository;
 import com.poolclub.shop.CuePreview;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
@@ -41,10 +39,7 @@ public class ProfileController extends BaseController {
     // Обновление информации профиля
     private void refreshProfile() {
 
-        info.setText(
-                "Игрок\n" +
-                        "Монеты: " + repo.coins()
-        );
+        info.setText("Игрок\n" + "Монеты: " + repo.coins());
 
         int selectedId = repo.selectedCue();
 
@@ -52,27 +47,19 @@ public class ProfileController extends BaseController {
 
         selectedCueInfo.setText("Текущий кий: " + cueName);
 
-        cuePreview.getChildren().setAll(
-                CuePreview.create(cueName, 250, 80)
-        );
+        cuePreview.getChildren().setAll(CuePreview.create(cueName, 250, 80));
 
         List<Integer> owned = repo.ownedCues();
 
-        StringBuilder result = new StringBuilder(
-                "Коллекция киев:\n"
-        );
+        StringBuilder result = new StringBuilder("Коллекция киев:\n");
 
         for (int id : owned) {
             String name = getCueName(id);
 
             if (id == selectedId) {
-                result.append("✓ ")
-                        .append(name)
-                        .append(" — выбран\n");
+                result.append("✓ ").append(name).append(" — выбран\n");
             } else {
-                result.append("• ")
-                        .append(name)
-                        .append('\n');
+                result.append("• ").append(name).append('\n');
             }
         }
 

@@ -1,10 +1,8 @@
-
 package com.poolclub.controller;
 
 import com.poolclub.repository.Database;
 import com.poolclub.repository.PlayerRepository;
 import com.poolclub.shop.CuePreview;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,16 +10,24 @@ import javafx.scene.layout.StackPane;
 
 public class ShopController extends BaseController {
 
-    @FXML private Label coins;
-    @FXML private Label message;
+    @FXML
+    private Label coins;
+    @FXML
+    private Label message;
 
-    @FXML private StackPane classicPreview;
-    @FXML private StackPane oceanPreview;
-    @FXML private StackPane royalPreview;
+    @FXML
+    private StackPane classicPreview;
+    @FXML
+    private StackPane oceanPreview;
+    @FXML
+    private StackPane royalPreview;
 
-    @FXML private Button classicButton;
-    @FXML private Button oceanButton;
-    @FXML private Button royalButton;
+    @FXML
+    private Button classicButton;
+    @FXML
+    private Button oceanButton;
+    @FXML
+    private Button royalButton;
 
     private final PlayerRepository repo = new PlayerRepository();
 
@@ -30,17 +36,11 @@ public class ShopController extends BaseController {
         Database.initialize();
         repo.ensureDefault();
 
-        classicPreview.getChildren().setAll(
-                CuePreview.create("Classic", 220, 70)
-        );
+        classicPreview.getChildren().setAll(CuePreview.create("Classic", 220, 70));
 
-        oceanPreview.getChildren().setAll(
-                CuePreview.create("Ocean", 220, 70)
-        );
+        oceanPreview.getChildren().setAll(CuePreview.create("Ocean", 220, 70));
 
-        royalPreview.getChildren().setAll(
-                CuePreview.create("Royal", 220, 70)
-        );
+        royalPreview.getChildren().setAll(CuePreview.create("Royal", 220, 70));
 
         refresh();
     }
@@ -114,9 +114,7 @@ public class ShopController extends BaseController {
             }
 
         } catch (Exception e) {
-            message.setText(
-                    "Не удалось выполнить действие. Проверь баланс."
-            );
+            message.setText("Не удалось выполнить действие. Проверь баланс.");
             e.printStackTrace();
         }
 

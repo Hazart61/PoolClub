@@ -1,4 +1,3 @@
-
 package com.poolclub.util;
 
 import javafx.animation.FadeTransition;
@@ -22,20 +21,12 @@ public final class Navigator {
 
     public static void go(String page) {
         try {
-            Parent root = FXMLLoader.load(
-                    Navigator.class.getResource(
-                            "/com/poolclub/view/" + page + ".fxml"
-                    )
-            );
+            Parent root = FXMLLoader.load(Navigator.class.getResource("/com/poolclub/view/" + page + ".fxml"));
 
             if (scene == null) {
                 scene = new Scene(root, 1100, 760);
 
-                scene.getStylesheets().add(
-                        Navigator.class.getResource(
-                                "/com/poolclub/css/style.css"
-                        ).toExternalForm()
-                );
+                scene.getStylesheets().add(Navigator.class.getResource("/com/poolclub/css/style.css").toExternalForm());
 
                 stage.setScene(scene);
 
@@ -43,18 +34,14 @@ public final class Navigator {
                 scene.setRoot(root);
             }
 
-            FadeTransition fade = new FadeTransition(
-                    Duration.millis(250), root
-            );
+            FadeTransition fade = new FadeTransition(Duration.millis(250), root);
 
             fade.setFromValue(0);
             fade.setToValue(1);
             fade.play();
 
         } catch (Exception e) {
-            throw new RuntimeException(
-                    "Не удалось открыть экран: " + page, e
-            );
+            throw new RuntimeException("Не удалось открыть экран: " + page, e);
         }
     }
 }

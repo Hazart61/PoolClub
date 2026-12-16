@@ -1,16 +1,14 @@
-
 package com.poolclub.game;
 
 import com.poolclub.model.Ball;
-
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
-import javafx.scene.text.Font;
 import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.text.Font;
 
 import java.util.List;
 
@@ -26,13 +24,7 @@ public class GameRenderer {
         this.cueId = cueId;
     }
 
-    public void draw(
-            List<Ball> balls,
-            double aimX,
-            double aimY,
-            boolean aiming,
-            double power
-    ) {
+    public void draw(List<Ball> balls, double aimX, double aimY, boolean aiming, double power) {
 
         GraphicsContext g = canvas.getGraphicsContext2D();
 
@@ -90,33 +82,14 @@ public class GameRenderer {
             // Тень
             g.setFill(Color.rgb(0, 0, 0, 0.35));
 
-            g.fillOval(
-                    b.x - b.radius + 3,
-                    b.y - b.radius + 5,
-                    b.radius * 2,
-                    b.radius * 2
-            );
+            g.fillOval(b.x - b.radius + 3, b.y - b.radius + 5, b.radius * 2, b.radius * 2);
 
             Color ballColor = color(b.number);
 
             // Объём и блик
-            g.setFill(new RadialGradient(
-                    0, 0,
-                    b.x - 4, b.y - 5,
-                    b.radius * 1.5,
-                    false,
-                    CycleMethod.NO_CYCLE,
-                    new Stop(0, Color.WHITE),
-                    new Stop(0.25, ballColor.brighter()),
-                    new Stop(1, ballColor.darker())
-            ));
+            g.setFill(new RadialGradient(0, 0, b.x - 4, b.y - 5, b.radius * 1.5, false, CycleMethod.NO_CYCLE, new Stop(0, Color.WHITE), new Stop(0.25, ballColor.brighter()), new Stop(1, ballColor.darker())));
 
-            g.fillOval(
-                    b.x - b.radius,
-                    b.y - b.radius,
-                    b.radius * 2,
-                    b.radius * 2
-            );
+            g.fillOval(b.x - b.radius, b.y - b.radius, b.radius * 2, b.radius * 2);
 
             // Номер шара
             if (b.number != 0) {
@@ -127,23 +100,13 @@ public class GameRenderer {
                 g.setFill(Color.BLACK);
                 g.setFont(Font.font("Arial", 8));
 
-                g.fillText(
-                        String.valueOf(b.number),
-                        b.x - 2.7,
-                        b.y + 2.8
-                );
+                g.fillText(String.valueOf(b.number), b.x - 2.7, b.y + 2.8);
             }
         }
     }
 
     // Направляющая и прогноз столкновения
-    private void drawGuideline(
-            GraphicsContext g,
-            List<Ball> balls,
-            Ball cueBall,
-            double dx,
-            double dy
-    ) {
+    private void drawGuideline(GraphicsContext g, List<Ball> balls, Ball cueBall, double dx, double dy) {
 
         double maxDistance = 450;
         double nearestDistance = maxDistance;
@@ -164,8 +127,7 @@ public class GameRenderer {
                 continue;
             }
 
-            double perpendicularSquared =
-                    bx * bx + by * by - projection * projection;
+            double perpendicularSquared = bx * bx + by * by - projection * projection;
 
             double combinedRadius = cueBall.radius + ball.radius;
 
@@ -173,14 +135,11 @@ public class GameRenderer {
                 continue;
             }
 
-            double offset = Math.sqrt(
-                    combinedRadius * combinedRadius - perpendicularSquared
-            );
+            double offset = Math.sqrt(combinedRadius * combinedRadius - perpendicularSquared);
 
             double collisionDistance = projection - offset;
 
-            if (collisionDistance > 0
-                    && collisionDistance < nearestDistance) {
+            if (collisionDistance > 0 && collisionDistance < nearestDistance) {
 
                 nearestDistance = collisionDistance;
                 targetBall = ball;
@@ -205,25 +164,14 @@ public class GameRenderer {
             g.setStroke(Color.web("#ffe58a"));
             g.setLineWidth(2);
 
-            g.strokeOval(
-                    targetBall.x - targetBall.radius - 4,
-                    targetBall.y - targetBall.radius - 4,
-                    targetBall.radius * 2 + 8,
-                    targetBall.radius * 2 + 8
-            );
+            g.strokeOval(targetBall.x - targetBall.radius - 4, targetBall.y - targetBall.radius - 4, targetBall.radius * 2 + 8, targetBall.radius * 2 + 8);
         }
 
         g.restore();
     }
 
     // Отрисовка выбранного кия
-    private void drawCue(
-            GraphicsContext g,
-            Ball cueBall,
-            double dx,
-            double dy,
-            double power
-    ) {
+    private void drawCue(GraphicsContext g, Ball cueBall, double dx, double dy, double power) {
 
         double retreat = 12 + power * 0.35;
 
@@ -276,49 +224,24 @@ public class GameRenderer {
         g.setStroke(Color.rgb(0, 0, 0, 0.35));
         g.setLineWidth(10);
 
-        g.strokeLine(
-                handleX + 2, handleY + 3,
-                tipX + 2, tipY + 3
-        );
+        g.strokeLine(handleX + 2, handleY + 3, tipX + 2, tipY + 3);
 
         // Основная часть кия
         g.setStroke(mainColor);
         g.setLineWidth(7);
 
-        g.strokeLine(
-                handleX, handleY,
-                tipX, tipY
-        );
+        g.strokeLine(handleX, handleY, tipX, tipY);
 
         // Светлая сторона
         g.setStroke(lightColor);
         g.setLineWidth(2);
 
-        g.strokeLine(
-                handleX - dy * 1.5,
-                handleY + dx * 1.5,
-                tipX - dy * 1.5,
-                tipY + dx * 1.5
-        );
+        g.strokeLine(handleX - dy * 1.5, handleY + dx * 1.5, tipX - dy * 1.5, tipY + dx * 1.5);
 
         // Декоративные кольца
-        drawCueBand(
-                g,
-                cueBall,
-                dx,
-                dy,
-                tipDistance + 30,
-                detailColor
-        );
+        drawCueBand(g, cueBall, dx, dy, tipDistance + 30, detailColor);
 
-        drawCueBand(
-                g,
-                cueBall,
-                dx,
-                dy,
-                tipDistance + 42,
-                detailColor
-        );
+        drawCueBand(g, cueBall, dx, dy, tipDistance + 42, detailColor);
 
         // Рукоятка
         double gripX = handleX + dx * 25;
@@ -327,33 +250,19 @@ public class GameRenderer {
         g.setStroke(gripColor);
         g.setLineWidth(9);
 
-        g.strokeLine(
-                handleX, handleY,
-                gripX, gripY
-        );
+        g.strokeLine(handleX, handleY, gripX, gripY);
 
         // Наконечник
         g.setStroke(detailColor);
         g.setLineWidth(4);
 
-        g.strokeLine(
-                tipX, tipY,
-                tipX + dx * 7,
-                tipY + dy * 7
-        );
+        g.strokeLine(tipX, tipY, tipX + dx * 7, tipY + dy * 7);
 
         g.restore();
     }
 
     // Декоративное кольцо на кии
-    private void drawCueBand(
-            GraphicsContext g,
-            Ball cueBall,
-            double dx,
-            double dy,
-            double distance,
-            Color color
-    ) {
+    private void drawCueBand(GraphicsContext g, Ball cueBall, double dx, double dy, double distance, Color color) {
 
         double x = cueBall.x - dx * distance;
         double y = cueBall.y - dy * distance;
@@ -361,12 +270,7 @@ public class GameRenderer {
         g.setStroke(color);
         g.setLineWidth(2);
 
-        g.strokeLine(
-                x - dy * 5,
-                y + dx * 5,
-                x + dy * 5,
-                y - dx * 5
-        );
+        g.strokeLine(x - dy * 5, y + dx * 5, x + dy * 5, y - dx * 5);
     }
 
     // Цвета шаров

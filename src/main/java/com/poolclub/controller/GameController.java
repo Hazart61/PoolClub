@@ -1,14 +1,16 @@
-
 package com.poolclub.controller;
 
-import com.poolclub.game.*;
-import com.poolclub.model.*;
-import com.poolclub.repository.*;
+import com.poolclub.game.GameRenderer;
+import com.poolclub.game.GameSession;
+import com.poolclub.model.Ball;
+import com.poolclub.model.GameMode;
+import com.poolclub.repository.Database;
+import com.poolclub.repository.PlayerRepository;
+import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import javafx.animation.AnimationTimer;
 import javafx.scene.input.MouseEvent;
 
 public class GameController extends BaseController {
@@ -72,9 +74,7 @@ public class GameController extends BaseController {
             @Override
             public void handle(long now) {
 
-                double dt = last == 0
-                        ? 0
-                        : (now - last) / 1e9;
+                double dt = last == 0 ? 0 : (now - last) / 1e9;
 
                 last = now;
 
@@ -89,20 +89,9 @@ public class GameController extends BaseController {
                 }
 
                 // Отрисовка игрового стола
-                renderer.draw(
-                        game.balls(),
-                        mx,
-                        my,
-                        aiming,
-                        power.getValue()
-                );
+                renderer.draw(game.balls(), mx, my, aiming, power.getValue());
 
-                status.setText(
-                        "Режим: " + game.mode()
-                                + "   Ход игрока: " + game.turn()
-                                + "   Удары: " + game.shots()
-                                + (game.paused() ? "   ПАУЗА" : "")
-                );
+                status.setText("Режим: " + game.mode() + "   Ход игрока: " + game.turn() + "   Удары: " + game.shots() + (game.paused() ? "   ПАУЗА" : ""));
             }
         };
 
@@ -112,9 +101,7 @@ public class GameController extends BaseController {
     // Удар по битку
     private void shoot(MouseEvent e) {
 
-        if (game.physics().allStopped()
-                && !game.paused()
-                && !shotInProgress) {
+        if (game.physics().allStopped() && !game.paused() && !shotInProgress) {
 
             Ball cue = game.balls().get(0);
 
@@ -125,11 +112,7 @@ public class GameController extends BaseController {
                 return;
             }
 
-            game.shoot(
-                    dx,
-                    dy,
-                    power.getValue() * 5 + 100
-            );
+            game.shoot(dx, dy, power.getValue() * 5 + 100);
 
             shotInProgress = true;
         }
