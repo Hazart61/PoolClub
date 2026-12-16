@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.poolclub.controller.ShopController"
+        styleClass="page">
+
+    <top>
+        <HBox styleClass="topbar" spacing="15">
+            <Label text="POOL CLUB" styleClass="logo"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="coins"/>
+            <Button text="+50 монет" onAction="#getMoney"/>
+            <Button text="Меню" onAction="#menu"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+
+            <Label text="Магазин киев" styleClass="hero"/>
+
+            <HBox alignment="CENTER" spacing="20">
+
+                <VBox styleClass="tile"
+                      alignment="CENTER"
+                      spacing="12">
+
+                    <Label text="Classic"/>
+
+                    <StackPane fx:id="classicPreview"
+                               prefWidth="220"
+                               prefHeight="70"/>
+
+                    <Label text="Классический деревянный"/>
+                    <Label text="Бесплатно"/>
+
+                    <Button fx:id="classicButton"
+                            text="Получить"
+                            onAction="#buyClassic"/>
+
+                </VBox>
+
+                <VBox styleClass="tile"
+                      alignment="CENTER"
+                      spacing="12">
+
+                    <Label text="Ocean"/>
+
+                    <StackPane fx:id="oceanPreview"
+                               prefWidth="220"
+                               prefHeight="70"/>
+
+                    <Label text="Синий стиль"/>
+                    <Label text="250 монет"/>
+
+                    <Button fx:id="oceanButton"
+                            text="Купить"
+                            onAction="#buyOcean"/>
+
+                </VBox>
+
+                <VBox styleClass="tile"
+                      alignment="CENTER"
+                      spacing="12">
+
+                    <Label text="Royal"/>
+
+                    <StackPane fx:id="royalPreview"
+                               prefWidth="220"
+                               prefHeight="70"/>
+
+                    <Label text="Золотой стиль"/>
+                    <Label text="500 монет"/>
+
+                    <Button fx:id="royalButton"
+                            text="Купить"
+                            onAction="#buyRoyal"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Label text="Все кии одинаковы по точности и силе."/>
+
+            <Label fx:id="message"
+                   wrapText="true"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>
